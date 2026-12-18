@@ -8,6 +8,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 builder.Services.AddSingleton<ICustomerRepository>(new InMemoryCustomerRepository(Store.Customers));
+builder.Services.AddSingleton<INoteRepository>(new InMemoryNoteRepository(Store.Notes));
 builder.Services.AddScoped<ICrmService, CrmService>();
 
 var app = builder.Build();
