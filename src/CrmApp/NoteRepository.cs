@@ -9,13 +9,16 @@ public interface INoteRepository
 
 public class InMemoryNoteRepository : INoteRepository
 {
+    private readonly List<Note> _notes;
+
     public InMemoryNoteRepository(IEnumerable<Note> notes)
     {
+        _notes = notes.ToList();
     }
 
-    public List<Note> GetAll() => throw new NotImplementedException();
+    public List<Note> GetAll() => _notes;
 
-    public void Add(Note note) => throw new NotImplementedException();
+    public void Add(Note note) => _notes.Add(note);
 
-    public void Delete(int id) => throw new NotImplementedException();
+    public void Delete(int id) => _notes.RemoveAll(n => n.Id == id);
 }
