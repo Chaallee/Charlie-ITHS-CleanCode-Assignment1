@@ -1,3 +1,4 @@
+using CrmApp;
 using CrmApp.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,6 +6,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddSingleton<ICustomerRepository>(new InMemoryCustomerRepository(Store.Customers));
+builder.Services.AddScoped<ICrmService, CrmService>();
 
 var app = builder.Build();
 

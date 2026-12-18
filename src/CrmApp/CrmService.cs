@@ -20,16 +20,23 @@ public interface ICrmService
 
 public class CrmService : ICrmService
 {
-    public List<Customer> GetAll() => Store.Customers;
+    private readonly ICustomerRepository _customers;
 
-    public Customer? GetById(int id) => Store.Customers.FirstOrDefault(c => c.Id == id);
+    public CrmService(ICustomerRepository customers)
+    {
+        _customers = customers;
+    }
+
+    public List<Customer> GetAll() => _customers.GetAll();
+
+    public Customer? GetById(int id) => _customers.GetById(id);
 
     public void Add(Customer c)
     {
-        if (Store.Customers.Any(x => x.Email == c.Email))
+        if (_customers.GetAll().Any(x => x.Email == c.Email))
             throw new InvalidOperationException("E-post finns redan");
-        c.Id = Store.Customers.Count + 1;
-        Store.Customers.Add(c);
+        c.Id = _customers.GetAll().Count + 1;
+        _customers.Add(c);
     }
 
     public void Update(Customer c)
@@ -48,7 +55,7 @@ public class CrmService : ICrmService
 
     public void Delete(int id)
     {
-        Store.Customers.RemoveAll(c => c.Id == id);
+        _customers.Delete(id);
     }
 
     public void Archive(int id)
@@ -58,7 +65,7 @@ public class CrmService : ICrmService
 
     public List<Customer> Search(string q)
     {
-        return Store.Customers
+        return _customers.GetAll()
             .Where(c => c.Name.Contains(q) || c.Company.ToLower().Contains(q.ToLower()))
             .ToList();
     }
@@ -76,7 +83,7 @@ public class CrmService : ICrmService
         Store.Notes.RemoveAll(n => n.Id == id);
     }
 
-    public double GetTotalValue() => Store.Customers.Sum(c => c.DealValue);
+    public double GetTotalValue() => _customers.GetAll().Sum(c => c.DealValue);
 
     public void SendWelcomeMail(Customer c)
     {
@@ -87,7 +94,7 @@ public class CrmService : ICrmService
     {
         int a = 0, b = 0, d = 0;
         double sa = 0, sb = 0, sd = 0;
-        foreach (var x in Store.Customers)
+        foreach (var x in _customers.GetAll())
         {
             if (x.Status == "Active") { a++; sa += x.DealValue; }
             else if (x.Status == "Lead") { b++; sb += x.DealValue; }
@@ -104,7 +111,7 @@ public class CrmService : ICrmService
     public string ExportCsv()
     {
         var s = "id;namn;epost\n";
-        foreach (var c in Store.Customers)
+        foreach (var c in _customers.GetAll())
             s += c.Id + ";" + c.Name + ";" + c.Email + "\n";
         return s;
     }

@@ -5,16 +5,16 @@ namespace CrmApp.Tests;
 [Collection("Store")]
 public class CrmServiceCharacterizationTests
 {
-    private readonly CrmService _svc = new();
+    private readonly CrmService _svc;
 
     public CrmServiceCharacterizationTests()
     {
-        Store.Customers = new List<Customer>
+        _svc = new CrmService(new InMemoryCustomerRepository(new List<Customer>
         {
             new Customer { Id = 1, Name = "Anna Exempel", Email = "anna@example.test", Company = "Exempel AB", Type = "Standard", Status = "Active", DealValue = 100 },
             new PremiumCustomer { Id = 2, Name = "Bo Testsson", Email = "bo@example.test", Company = "Testbolaget", Type = "Premium", Status = "Active", DealValue = 300 },
             new Customer { Id = 3, Name = "Cecilia Påhitt", Email = "cecilia@example.test", Company = "Påhitt & Co", Type = "Premium", Status = "Lead", DealValue = 50 },
-        };
+        }));
         Store.Notes = new List<Note>
         {
             new Note { Id = 1, CustomerId = 1, Text = "Ring" },
