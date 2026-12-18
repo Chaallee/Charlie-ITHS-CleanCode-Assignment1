@@ -26,4 +26,3 @@ app.MapRazorComponents<App>()
 
 app.Run();
 
-//fel commit message
