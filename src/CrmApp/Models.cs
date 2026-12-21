@@ -10,6 +10,8 @@ public class Customer
     public string Status { get; set; } = "Lead";
     public double DealValue { get; set; }
 
+    public virtual bool CanArchive => true;
+
     public virtual void Archive()
     {
         Status = "Arkiverad";

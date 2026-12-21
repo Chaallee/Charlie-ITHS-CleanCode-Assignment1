@@ -7,7 +7,7 @@ public interface ICrmService
     void Add(Customer c);
     void Update(Customer c);
     void Delete(int id);
-    void Archive(int id);
+    bool Archive(int id);
     List<Customer> Search(string q);
     List<Note> GetNotes();
     void AddNote(Note n);
@@ -59,9 +59,10 @@ public class CrmService : ICrmService
         _customers.Delete(id);
     }
 
-    public void Archive(int id)
+    public bool Archive(int id)
     {
         GetById(id)?.Archive();
+        return true;
     }
 
     public List<Customer> Search(string q)

@@ -59,23 +59,25 @@ public class CrmServiceCharacterizationTests
     [Fact]
     public void Archive_sets_status_to_arkiverad()
     {
-        _svc.Archive(1);
+        Assert.True(_svc.Archive(1));
 
         Assert.Equal("Arkiverad", _svc.GetById(1)!.Status);
     }
 
     [Fact]
-    public void Archive_throws_for_premium_customer_class()
+    public void Archive_refuses_premium_customer_class()
     {
-        Assert.Throws<NotSupportedException>(() => _svc.Archive(2));
+        Assert.False(_svc.Archive(2));
+
+        Assert.Equal("Active", _svc.GetById(2)!.Status);
     }
 
     [Fact]
-    public void Archive_works_for_premium_type_that_is_not_premium_class()
+    public void Archive_refuses_premium_type_even_when_not_premium_class()
     {
-        _svc.Archive(3);
+        Assert.False(_svc.Archive(3));
 
-        Assert.Equal("Arkiverad", _svc.GetById(3)!.Status);
+        Assert.Equal("Lead", _svc.GetById(3)!.Status);
     }
 
     [Fact]

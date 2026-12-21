@@ -115,9 +115,12 @@ public class CrmServiceTests
     }
 
     [Fact]
-    public void Archiving_a_premium_customer_is_not_supported()
+    public void Archiving_a_premium_customer_is_refused_without_crashing()
     {
-        Assert.Throws<NotSupportedException>(() => _svc.Archive(2));
+        var archived = _svc.Archive(2);
+
+        Assert.False(archived);
+        Assert.NotEqual("Arkiverad", _svc.GetById(2)!.Status);
     }
 
     [Fact]
