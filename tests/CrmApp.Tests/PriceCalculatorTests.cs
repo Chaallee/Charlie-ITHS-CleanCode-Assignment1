@@ -30,6 +30,14 @@ public class PriceCalculatorTests
     }
 
     [Fact]
+    public void Price_depends_on_type_string_not_on_subclass()
+    {
+        var calculator = CreateCalculator();
+
+        Assert.Equal(125, calculator.Calc(new PremiumCustomer(), 100), precision: 3);
+    }
+
+    [Fact]
     public void New_rule_is_used_without_changing_the_calculator()
     {
         var calculator = CreateCalculator(new HalfPricePricing());

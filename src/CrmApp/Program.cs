@@ -11,6 +11,11 @@ builder.Services.AddSingleton<ICustomerRepository>(new InMemoryCustomerRepositor
 builder.Services.AddSingleton<INoteRepository>(new InMemoryNoteRepository(Store.Notes));
 builder.Services.AddScoped<ICrmService, CrmService>();
 
+builder.Services.AddSingleton<IPricingRule, StandardPricing>();
+builder.Services.AddSingleton<IPricingRule, PremiumPricing>();
+builder.Services.AddSingleton<IPricingRule, VipPricing>();
+builder.Services.AddSingleton<PriceCalculator>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
