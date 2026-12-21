@@ -37,7 +37,6 @@ public class CrmService : ICrmService
     {
         if (_customers.GetAll().Any(x => x.Email == c.Email))
             throw new InvalidOperationException("E-post finns redan");
-        c.Id = _customers.GetAll().Count + 1;
         _customers.Add(c);
     }
 
@@ -77,7 +76,6 @@ public class CrmService : ICrmService
 
     public void AddNote(Note n)
     {
-        n.Id = _notes.GetAll().Count + 1;
         _notes.Add(n);
     }
 
