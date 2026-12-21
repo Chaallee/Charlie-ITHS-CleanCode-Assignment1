@@ -16,6 +16,7 @@ public class CustomerRegistration
         if (name == "") return Failed("Namn saknas");
         if (email == "") return Failed("E-post saknas");
         if (!Helpers.IsValidEmail(email)) return Failed("Ogiltig e-post");
+        if (dealValue < 0) return Failed("Dealvärdet kan inte vara negativt");
 
         Customer customer = type == "Premium" ? new PremiumCustomer() : new Customer();
         customer.Name = name;
