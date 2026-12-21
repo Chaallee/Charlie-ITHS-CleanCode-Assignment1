@@ -93,7 +93,7 @@
 
     private void Paginate()
     {
-        pageItems = all.Skip(page * 10).Take(9).ToList();
+        pageItems = Pagination.GetPage(all, page);
     }
 
     private void DoSearch()
@@ -127,7 +127,7 @@
 
     private void Next()
     {
-        if ((page + 1) * 10 < all.Count) page++;
+        if (Pagination.HasNextPage(all.Count, page)) page++;
         Paginate();
     }
 
