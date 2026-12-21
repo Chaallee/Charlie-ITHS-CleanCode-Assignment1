@@ -2,7 +2,9 @@ namespace CrmApp;
 
 public class PartnerPricing : IPricingRule
 {
-    public string CustomerType => throw new NotImplementedException();
+    private const double Discount = 0.15;
 
-    public double Apply(double price) => throw new NotImplementedException();
+    public string CustomerType => "Partner";
+
+    public double Apply(double price) => (price - price * Discount) * Vat.Factor;
 }
