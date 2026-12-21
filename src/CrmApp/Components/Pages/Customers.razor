@@ -3,6 +3,7 @@
 @rendermode InteractiveServer
 @inject ICrmService svc
 @inject PriceCalculator priceCalculator
+@inject CustomerRegistration registration
 
 <PageTitle>Kunder</PageTitle>
 
@@ -144,37 +145,11 @@
 
     private void Save()
     {
-        // TODO: flytta validering
-        if (name != "")
-        {
-            if (email != "")
-            {
-                if (Helpers.IsValidEmail(email))
-                {
-                    try
-                    {
-                        Customer tmp;
-                        if (type == "Premium") tmp = new PremiumCustomer();
-                        else tmp = new Customer();
-                        tmp.Name = name;
-                        tmp.Email = email;
-                        tmp.Company = company;
-                        tmp.Type = type;
-                        tmp.Status = "Lead";
-                        tmp.DealValue = dealValue;
-                        svc.Add(tmp);
-                        svc.SendWelcomeMail(tmp);
-                    }
-                    catch { }
-                    msg = "Sparat!";
-                    name = ""; email = ""; company = ""; dealValue = 0;
-                    stats = svc.Stats();
-                    Load();
-                }
-                else { msg = "Ogiltig e-post"; }
-            }
-            else { msg = "E-post saknas"; }
-        }
-        else { msg = "Namn saknas"; }
+        var result = registration.Register(name, email, company, type, dealValue);
+        msg = result.Message;
+        if (!result.Success) return;
+
+        name = ""; email = ""; company = ""; dealValue = 0;
+        Load();
     }
 }

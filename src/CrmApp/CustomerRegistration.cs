@@ -4,10 +4,39 @@ public record RegistrationResult(bool Success, string Message);
 
 public class CustomerRegistration
 {
+    private readonly ICrmService _crm;
+
     public CustomerRegistration(ICrmService crm)
     {
+        _crm = crm;
     }
 
     public RegistrationResult Register(string name, string email, string company, string type, double dealValue)
-        => throw new NotImplementedException();
+    {
+        if (name == "") return Failed("Namn saknas");
+        if (email == "") return Failed("E-post saknas");
+        if (!Helpers.IsValidEmail(email)) return Failed("Ogiltig e-post");
+
+        Customer customer = type == "Premium" ? new PremiumCustomer() : new Customer();
+        customer.Name = name;
+        customer.Email = email;
+        customer.Company = company;
+        customer.Type = type;
+        customer.Status = "Lead";
+        customer.DealValue = dealValue;
+
+        try
+        {
+            _crm.Add(customer);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Failed(ex.Message);
+        }
+
+        _crm.SendWelcomeMail(customer);
+        return new RegistrationResult(true, "Sparat!");
+    }
+
+    private static RegistrationResult Failed(string message) => new(false, message);
 }

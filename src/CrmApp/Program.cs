@@ -10,6 +10,7 @@ builder.Services.AddRazorComponents()
 builder.Services.AddSingleton<ICustomerRepository>(new InMemoryCustomerRepository(Store.Customers));
 builder.Services.AddSingleton<INoteRepository>(new InMemoryNoteRepository(Store.Notes));
 builder.Services.AddScoped<ICrmService, CrmService>();
+builder.Services.AddScoped<CustomerRegistration>();
 
 builder.Services.AddSingleton<IPricingRule, StandardPricing>();
 builder.Services.AddSingleton<IPricingRule, PremiumPricing>();
