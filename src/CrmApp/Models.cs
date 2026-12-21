@@ -10,10 +10,8 @@ public class Customer
     public string Status { get; set; } = "Lead";
     public double DealValue { get; set; }
 
-    public virtual bool CanArchive => true;
     public bool CanArchive => Type != "Premium";
 
-    public virtual void Archive()
     public void Archive()
     {
         if (CanArchive) Status = "Arkiverad";
