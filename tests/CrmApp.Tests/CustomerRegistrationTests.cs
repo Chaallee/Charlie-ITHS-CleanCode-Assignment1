@@ -51,6 +51,23 @@ public class CustomerRegistrationTests
     }
 
     [Fact]
+    public void Negative_deal_value_is_not_saved()
+    {
+        var result = _registration.Register("Bo", "bo@example.test", "", "Standard", -500);
+
+        Assert.Equal(new RegistrationResult(false, "Dealvärdet kan inte vara negativt"), result);
+        Assert.Single(_crm.GetAll());
+    }
+
+    [Fact]
+    public void Zero_deal_value_is_allowed()
+    {
+        var result = _registration.Register("Bo", "bo@example.test", "", "Standard", 0);
+
+        Assert.True(result.Success);
+    }
+
+    [Fact]
     public void Premium_type_creates_a_premium_customer()
     {
         _registration.Register("Bo", "bo@example.test", "", "Premium", 0);
