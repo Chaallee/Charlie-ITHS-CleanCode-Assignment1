@@ -23,7 +23,7 @@ public class CrmServiceCharacterizationTests
     }
 
     [Fact]
-    public void Add_gives_id_count_plus_one()
+    public void Add_gives_id_one_higher_than_the_highest_id()
     {
         var customer = new Customer { Name = "David", Email = "david@example.test" };
 
@@ -99,13 +99,24 @@ public class CrmServiceCharacterizationTests
     }
 
     [Fact]
-    public void AddNote_gives_id_count_plus_one()
+    public void AddNote_gives_id_one_higher_than_the_highest_id()
     {
         var note = new Note { CustomerId = 2, Text = "Ny" };
 
         _svc.AddNote(note);
 
         Assert.Equal(3, note.Id);
+    }
+
+    [Fact]
+    public void AddNote_after_delete_gives_every_note_a_unique_id()
+    {
+        _svc.DeleteNote(1);
+        _svc.AddNote(new Note { CustomerId = 2, Text = "Ny" });
+
+        var ids = _svc.GetNotes().Select(n => n.Id).ToList();
+
+        Assert.Equal(ids.Count, ids.Distinct().Count());
     }
 
     [Fact]
