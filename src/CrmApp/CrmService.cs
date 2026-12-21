@@ -61,7 +61,10 @@ public class CrmService : ICrmService
 
     public bool Archive(int id)
     {
-        GetById(id)?.Archive();
+        var customer = GetById(id);
+        if (customer == null || !customer.CanArchive) return false;
+
+        customer.Archive();
         return true;
     }
 

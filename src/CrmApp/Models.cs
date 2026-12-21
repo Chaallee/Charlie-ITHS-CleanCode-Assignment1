@@ -11,19 +11,17 @@ public class Customer
     public double DealValue { get; set; }
 
     public virtual bool CanArchive => true;
+    public bool CanArchive => Type != "Premium";
 
     public virtual void Archive()
+    public void Archive()
     {
-        Status = "Arkiverad";
+        if (CanArchive) Status = "Arkiverad";
     }
 }
 
 public class PremiumCustomer : Customer
 {
-    public override void Archive()
-    {
-        throw new NotSupportedException("Premiumkunder kan inte arkiveras");
-    }
 }
 
 public class Note

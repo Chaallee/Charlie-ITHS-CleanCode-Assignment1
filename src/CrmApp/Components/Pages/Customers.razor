@@ -133,7 +133,7 @@
 
     private void Archive(int id)
     {
-        svc.Archive(id);
+        msg = svc.Archive(id) ? "Arkiverad" : "Premiumkunder kan inte arkiveras";
         Load();
     }
 
