@@ -2,9 +2,20 @@ namespace CrmApp;
 
 public static class Helpers
 {
+    // Medvetet enkel regel: fångar uppenbara skrivfel, inte allt som RFC 5322 tillåter.
     public static bool IsValidEmail(string email)
     {
-        return email.Contains("@");
+        if (email.Any(char.IsWhiteSpace)) return false;
+
+        var parts = email.Split('@');
+        if (parts.Length != 2) return false;
+
+        var name = parts[0];
+        var domain = parts[1];
+        return name.Length > 0
+            && domain.Contains('.')
+            && !domain.StartsWith('.')
+            && !domain.EndsWith('.');
     }
 
     public static string Money(double v)

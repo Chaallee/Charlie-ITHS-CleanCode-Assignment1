@@ -45,7 +45,7 @@ public class CrmService : ICrmService
     {
         var old = GetById(c.Id);
         if (old == null) return;
-        if (c.Email.Contains("@") == false)
+        if (!Helpers.IsValidEmail(c.Email))
             throw new InvalidOperationException("Ogiltig e-post");
         if (c.Name == "")
             throw new InvalidOperationException("Namn saknas");

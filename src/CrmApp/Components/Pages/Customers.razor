@@ -149,31 +149,27 @@
         {
             if (email != "")
             {
-                if (email.Contains("@"))
+                if (Helpers.IsValidEmail(email))
                 {
-                    if (Helpers.IsValidEmail(email))
+                    try
                     {
-                        try
-                        {
-                            Customer tmp;
-                            if (type == "Premium") tmp = new PremiumCustomer();
-                            else tmp = new Customer();
-                            tmp.Name = name;
-                            tmp.Email = email;
-                            tmp.Company = company;
-                            tmp.Type = type;
-                            tmp.Status = "Lead";
-                            tmp.DealValue = dealValue;
-                            svc.Add(tmp);
-                            svc.SendWelcomeMail(tmp);
-                        }
-                        catch { }
-                        msg = "Sparat!";
-                        name = ""; email = ""; company = ""; dealValue = 0;
-                        stats = svc.Stats();
-                        Load();
+                        Customer tmp;
+                        if (type == "Premium") tmp = new PremiumCustomer();
+                        else tmp = new Customer();
+                        tmp.Name = name;
+                        tmp.Email = email;
+                        tmp.Company = company;
+                        tmp.Type = type;
+                        tmp.Status = "Lead";
+                        tmp.DealValue = dealValue;
+                        svc.Add(tmp);
+                        svc.SendWelcomeMail(tmp);
                     }
-                    else { msg = "Ogiltig e-post"; }
+                    catch { }
+                    msg = "Sparat!";
+                    name = ""; email = ""; company = ""; dealValue = 0;
+                    stats = svc.Stats();
+                    Load();
                 }
                 else { msg = "Ogiltig e-post"; }
             }
